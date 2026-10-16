@@ -3,7 +3,7 @@
 `astral-server` 提供三个子命令：`run`（运行服务）、`init`（生成示例配置）、`export-web`（导出 Web 管理端）。
 
 ```
-astral-server 1.4.2_4
+astral-server 1.5.1_1
 Astral Game P2P server (headless) with embedded web management
 ```
 
