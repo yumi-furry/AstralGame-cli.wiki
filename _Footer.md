@@ -1,1 +1,1 @@
-**Astral Game CLI** v1.4.2\_4 · 基于 [Astral Game](https://github.com/AstralNext/AstralGame) · 源码 [AstralGame-cli](https://github.com/yumi-furry/AstralGame-cli) · [MIT License](https://github.com/yumi-furry/AstralGame-cli/blob/main/LICENSE)
+**Astral Game CLI** v1.5.1\_1 · 基于 [Astral Game](https://github.com/AstralNext/AstralGame) · 源码 [AstralGame-cli](https://github.com/yumi-furry/AstralGame-cli) · [MIT License](https://github.com/yumi-furry/AstralGame-cli/blob/main/LICENSE)
