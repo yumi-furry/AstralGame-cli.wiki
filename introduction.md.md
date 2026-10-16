@@ -1,6 +1,6 @@
 # 项目概述
 
-Astral Game P2P Server（`astral-server`）是基于 EasyTier 开发的服务器版 Astral 联机工具，适配 Debian/Ubuntu 无头服务器。内置 Web 管理界面，可通过浏览器管理服务器、创建/加入房间。当前版本 **1.4.2_4**。
+Astral Game P2P Server（`astral-server`）是基于 EasyTier 开发的服务器版 Astral 联机工具，适配 Debian/Ubuntu 无头服务器。内置 Web 管理界面，可通过浏览器管理服务器、创建/加入房间。当前版本 **1.5.1_1**。
 
 ## 核心特性
 
@@ -14,6 +14,8 @@ Astral Game P2P Server（`astral-server`）是基于 EasyTier 开发的服务器
 - **配色方案**：设置页内置昼间 5 种 + 夜间 5 种（共 10 种）配色，本地记忆
 - **服务器**：添加/编辑/删除中继服务器，一键测速查看延迟
 - **设置**：查看运行状态、编辑配置、管理进网凭据、查看实时日志、在线检查更新
+- **响应式面板**（1.5.1_1 起）：适配手机 / 平板 / 电脑三种视口，窄屏自动折叠侧边栏
+- **操作记录**（1.5.1_1 起）：登录、登出与全部修改操作按 IP 记录，保留 14 天并实时滚动
 
 ## 适用场景
 
@@ -55,6 +57,7 @@ Astral Game P2P Server（`astral-server`）是基于 EasyTier 开发的服务器
 | `peer_rpc.rs` | EasyTier 应用层 peer-RPC 入站处理（向客户端广播昵称/头像） |
 | `status.rs` | EasyTier 运行信息 → 前端节点列表 DTO 的转换 |
 | `store.rs` | 本地文件持久化（`servers.json` 服务器列表、`avatar.bin` 头像） |
+| `audit.rs` | 操作记录：登录 / 登出 / 修改操作按 IP 留痕，落盘 `audit_log.json`（保留 14 天），并实时广播 `audit` 事件 |
 | `update.rs` | 在线更新：检查 GitHub Releases、下载替换二进制、systemctl 重启 |
 | `web.rs` | 通过 `include_str!` 内嵌的单文件 Web 管理端 |
 
@@ -65,6 +68,7 @@ Astral Game P2P Server（`astral-server`）是基于 EasyTier 开发的服务器
 ├── astral-server         # 可执行文件
 ├── config.toml           # 配置文件（Web 端口、账号密码等）
 ├── servers.json          # 服务器列表数据（自动生成）
+├── audit_log.json        # 操作记录（保留最近 14 天，自动生成）
 └── Email/                # 邮件模板（首次运行自动生成，可自由编辑）
     ├── room_notification.html   # HTML 模板
     └── room_notification.txt    # 纯文本模板
