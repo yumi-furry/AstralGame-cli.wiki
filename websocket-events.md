@@ -27,6 +27,23 @@
 | `room.created` | 服务器创建新房间 | 新房间 |
 | `room.joined` | 服务器加入目标房间 | 目标房间 |
 | `room.left` | 服务器离开房间 | `null` |
+| `audit` | 产生操作记录（登录 / 登出 / 修改操作）时推送（1.5.1_1 起） | 无（见下方 `entry` 字段） |
+
+### `audit` 事件（1.5.1_1 起）
+
+面板端与第三方服务端点都会收到。格式：
+
+```json
+{
+  "event": "audit",
+  "timestamp": 1792059565,
+  "entry": {"ts": 1792059565, "kind": "login", "action": "登录成功", "ip": "192.168.1.10"}
+}
+```
+
+- `entry.kind`：`login` / `login_failed` / `logout` / `modify` / `modify_denied`（未授权的非 GET 请求尝试）。
+- `entry.ip`：操作者 IP（反向代理 `X-Forwarded-For` / `X-Real-IP` 头优先，否则取 TCP 源地址）。
+- 第三方 WS 控制指令的 `action` 带「第三方服务指令：」前缀。
 
 ## 消息格式
 
@@ -51,7 +68,7 @@
     "my_ipv4": "10.126.0.2",
     "total_nodes": 3,
     "error": null,
-    "server_version": "1.4.2_4",
+    "server_version": "1.5.1_1",
     "easytier_version": "1.x.x"
   }
 }

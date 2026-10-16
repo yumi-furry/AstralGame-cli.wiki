@@ -1,5 +1,4 @@
 # Astral Game P2P Server
-<img width="1312" height="235" alt="screenshot" src="https://github.com/user-attachments/assets/b2203a61-62a9-4419-af5f-e63e787b829c" />
 
 基于 [Astral Game](https://github.com/AstralNext/AstralGame) 开发的服务器版 Astral 联机工具，适配 Debian/Ubuntu 无头服务器。内置 Web 管理界面，可通过浏览器管理服务器、创建/加入房间。当前版本 **1.5.1_1**。
 

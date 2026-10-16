@@ -84,7 +84,7 @@ recipients = ["friend@example.com"]
 | `{{SHARE_URL}}` | 邀请链接 | https://next.astral.fan/j?c=ABC123 |
 | `{{RUNNING}}` | 运行状态 | 运行中 / 未运行 |
 | `{{TOTAL_NODES}}` | 在线节点数 | 3 |
-| `{{SERVER_VERSION}}` | 服务器版本 | 1.4.2_4 |
+| `{{SERVER_VERSION}}` | 服务器版本 | 1.5.1_1 |
 
 > 变量值已做 HTML 转义，可直接在 HTML 模板中使用。
 > 房间码优先取短码；短码服务不可用时回退为 `AG1.` 离线串，`{{CODE_HINT}}` 同步切换为「离线邀请串（短码服务暂不可用）」。

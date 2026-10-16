@@ -81,6 +81,22 @@
 | `/api/update/check` | GET | 检查 GitHub 最新发行版（返回当前 / 最新版本与更新状态） |
 | `/api/update/apply` | POST | 下载指定版本并替换自身二进制后重启，请求体：`download_url`（仅允许 GitHub 官方域名） |
 
+### 操作记录（1.5.1_1 起）
+
+| 接口 | 方法 | 说明 |
+|---|---|---|
+| `/api/audit-logs?tail=N` | GET | 最近 N 条操作记录（默认 100，上限 500，新→旧排列）；保留最近 14 天、上限 2000 条 |
+
+返回结构：
+
+```json
+{"logs": [{"ts": 1792059565, "kind": "login", "action": "登录成功", "ip": "192.168.1.10"}]}
+```
+
+`kind` 取值：`login`（登录成功）、`login_failed`（登录失败）、`logout`（登出）、
+`modify`（修改操作）、`modify_denied`（未授权的非 GET 请求尝试）。
+第三方 WS 控制指令的 `action` 带「第三方服务指令：」前缀。
+
 ### 登录 / 登出（免鉴权）
 
 | 接口 | 方法 | 说明 |

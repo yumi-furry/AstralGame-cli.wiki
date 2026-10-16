@@ -448,7 +448,7 @@ MCSManager 面板支持添加"自定义 HTML"类型的应用卡片，可内嵌�
   // ---------- 初始化 ----------
   (function init() {
     var cfg = loadConfig();
-    $('agVersion').textContent = 'v1.4.2_4';
+    $('agVersion').textContent = 'v1.5.1_1';
     openConfig();
     if (cfg.url) {
       // 已保存过配置：自动连接
